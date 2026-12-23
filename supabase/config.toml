@@ -1,0 +1,2 @@
+[functions.telegram-relay]
+verify_jwt = false

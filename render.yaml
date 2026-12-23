@@ -19,6 +19,8 @@ services:
       # Token secreto opcional para validar los webhooks de Telegram
       - key: WEBHOOK_SECRET
         sync: false
+      - key: WEBHOOK_URL
+        sync: false
       # URL pública del frontend. El bot la ofrece cuando un video pasa su límite
       # de tamaño, porque la web no tiene el tope de 50 MB del Bot API.
       - key: WEB_URL
@@ -54,8 +56,6 @@ services:
         value: "50"
       - key: MAX_DOCUMENT_SIZE_MB
         value: "50"
-    # RENDER_EXTERNAL_URL la inyecta Render automáticamente y el bot la usa como
-    # WEBHOOK_URL, así que no hace falta configurarla a mano.
 
   # Servicio separado para el canal web (frontend estático en GitHub Pages, este
   # servicio es solo la API). No comparte proceso con el bot: así un pico de tráfico
